@@ -22,4 +22,14 @@ python -m venv .venv
 
 程序会核对原始数据维数、无穷或缺失值、活动标签及受试者划分。`results/summary.json` 记录环境版本、数据压缩包 SHA-256、特征数量、逐类指标和混淆矩阵，`results/predictions.csv` 记录每个测试窗口的五组预测。结果目录还包括特征分布图、相关系数图和混淆矩阵图。
 
+## 扩展版论文分析
+
+完成五组实验后，在同一工作目录运行：
+
+```powershell
+.\.venv\Scripts\python.exe analyze.py
+```
+
+若前一步使用自备数据压缩包，本步传入同一个 `--archive`。附加脚本逐行校对预测文件的受试者与标签，重建混淆矩阵，输出逐受试者结果、四项配对差的受试者簇重抽样区间、按活动组划分的误判计数，以及仅基于训练集的 PCA 方差谱。默认做 10,000 次配对重抽样，固定种子 315。新增结果包括 `expanded_analysis.json`、`subject_paired.png`、`pca_variance.png` 和 `fusion_bootstrap.png`。
+
 数据来源为 UCI Machine Learning Repository，DOI `10.24432/C54S4K`，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。代码采用 MIT 许可证。公开工程仅包含代码、依赖说明和运行说明。
